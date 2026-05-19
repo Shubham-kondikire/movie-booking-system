@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Seats</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #1a1a2e; color: white; }
+        .navbar { background: #16213e; }
+        .card { background: #16213e; border: none; border-radius: 15px; }
+        .btn-primary { background: #e94560; border: none; }
+        .seat {
+            width: 40px; height: 40px; margin: 5px;
+            border-radius: 8px; cursor: pointer;
+            background: #0f3460; border: 2px solid #e94560;
+            display: inline-flex; align-items: center;
+            justify-content: center; font-size: 12px;
+        }
+        .seat.selected { background: #e94560; }
+        .screen {
+            background: linear-gradient(to bottom, #e94560, transparent);
+            height: 10px; border-radius: 50%;
+            margin: 20px auto; width: 80%;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark px-4 py-3">
+    <a href="/movies" class="navbar-brand fw-bold" style="color: #e94560;">🎬 Movie Booking</a>
+    <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+</nav>
+
+<div class="container mt-4">
+    <div class="card p-4 shadow">
+        <h3 class="text-center mb-2" th:text="${show.movie.title}">Movie</h3>
+        <p class="text-center text-muted">
+            📅 <span th:text="${show.showDate}"></span> &nbsp;
+            ⏰ <span th:text="${show.showTime}"></span> &nbsp;
+            💰 ₹<span id="pricePerSeat" th:text="${show.price}"></span> per seat
+        </p>
+
+        <p class="text-center">🎬 SCREEN</p>
+        <div class="screen"></div>
+
+        <div class="text-center mb-4" id="seatMap">
+            <div th:each="row : ${#numbers.sequence(1, 5)}">
+                <span th:each="col : ${#numbers.sequence(1, 10)}"
+                      class="seat"
+                      th:text="${row} + '-' + ${col}"
+                      th:attr="data-seat=${row} + '-' + ${col}"
+                      onclick="toggleSeat(this)">
+                </span>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <p>Selected Seats: <span id="selectedSeats">None</span></p>
+            <p>Total Amount: ₹<span id="totalAmount">0</span></p>
+        </div>
+
+        <form th:action="@{/booking/confirm}" method="post">
+            <input type="hidden" name="showId" th:value="${show.id}">
+            <input type="hidden" name="seats" id="seatsInput">
+            <input type="hidden" name="amount" id="amountInput">
+            <button type="submit" class="btn btn-primary w-100 mt-3" onclick="prepareBooking()">
+                Confirm Booking
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let selectedSeats = [];
+    const pricePerSeat = parseFloat(document.getElementById('pricePerSeat').innerText);
+
+    function toggleSeat(el) {
+        const seat = el.getAttribute('data-seat');
+        if (el.classList.contains('selected')) {
+            el.classList.remove('selected');
+            selectedSeats = selectedSeats.filter(s => s !== seat);
+        } else {
+            el.classList.add('selected');
+            selectedSeats.push(seat);
+        }
+        document.getElementById('selectedSeats').innerText = selectedSeats.join(', ') || 'None';
+        document.getElementById('totalAmount').innerText = (selectedSeats.length * pricePerSeat).toFixed(2);
+    }
+
+    function prepareBooking() {
+        document.getElementById('seatsInput').value = selectedSeats.join(',');
+        document.getElementById('amountInput').value = (selectedSeats.length * pricePerSeat).toFixed(2);
+    }
+</script>
+</body>
+</html>

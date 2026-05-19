@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Bookings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #1a1a2e; color: white; }
+        .navbar { background: #16213e; }
+        .card { background: #16213e; border: none; border-radius: 15px; }
+        .btn-primary { background: #e94560; border: none; }
+        .booking-card {
+            background: #0f3460;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e94560;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark px-4 py-3">
+    <a href="/movies" class="navbar-brand fw-bold" style="color: #e94560;">🎬 Movie Booking</a>
+    <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+</nav>
+
+<div class="container mt-4">
+    <h3 class="mb-4">🎟️ My Bookings</h3>
+
+    <div th:each="booking : ${bookings}" class="booking-card">
+        <div class="row">
+            <div class="col-md-8">
+                <h5 th:text="${booking.show.movie.title}">Movie</h5>
+                <p class="mb-1">📅 <span th:text="${booking.show.showDate}">Date</span></p>
+                <p class="mb-1">⏰ <span th:text="${booking.show.showTime}">Time</span></p>
+                <p class="mb-1">💺 Seats: <span th:text="${booking.seats}">Seats</span></p>
+                <p class="mb-0">💰 ₹<span th:text="${booking.totalAmount}">Amount</span></p>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="badge bg-success p-2">✅ Confirmed</span>
+                <p class="mt-2 text-muted" th:text="'#' + ${booking.id}">ID</p>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(bookings)}" class="text-center mt-5">
+        <h4>No bookings yet!</h4>
+        <a href="/movies" class="btn btn-primary mt-3">Book Now</a>
+    </div>
+</div>
+</body>
+</html>

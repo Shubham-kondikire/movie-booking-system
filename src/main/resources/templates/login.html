@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login - Movie Booking</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #0a0a1a;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            z-index: 0;
+            opacity: 0.35;
+        }
+
+        .bg-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(10,10,26,0.85), rgba(233,69,96,0.2));
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 10, 26, 0.92);
+            padding: 45px 40px;
+            border-radius: 20px;
+            width: 420px;
+            box-shadow: 0 0 40px rgba(233, 69, 96, 0.4);
+            border: 1px solid rgba(233, 69, 96, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo { text-align: center; font-size: 45px; margin-bottom: 8px; }
+        h2 { text-align: center; color: #e94560; font-size: 30px; margin-bottom: 5px; }
+        h5 { text-align: center; color: #aaaaaa; margin-bottom: 30px; font-weight: normal; font-size: 15px; }
+
+        .error {
+            background: rgba(233,69,96,0.15);
+            color: #e94560;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid rgba(233,69,96,0.5);
+        }
+
+        .input-group { position: relative; margin-bottom: 18px; }
+        .input-group span { position: absolute; left: 14px; top: 13px; font-size: 18px; }
+
+        input {
+            width: 100%;
+            padding: 13px 15px 13px 45px;
+            background: rgba(15, 52, 96, 0.6);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+        }
+        input:focus { outline: none; border-color: #e94560; background: rgba(15,52,96,0.9); }
+        input::placeholder { color: #888888; }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #e94560, #c73652);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .btn:hover { background: linear-gradient(135deg, #c73652, #a02040); transform: translateY(-1px); }
+
+        p { text-align: center; color: #aaaaaa; margin-top: 22px; font-size: 14px; }
+        p a { color: #e94560; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<!-- Movie Poster Background -->
+<div class="bg-grid">
+    <img src="/images/pushpa2.jpg" alt="">
+    <img src="/images/stree2.jpg" alt="">
+    <img src="/images/dhurandhar.jpg" alt="">
+    <img src="/images/leo.jpg" alt="">
+    <img src="/images/leo.jpg" alt="">
+    <img src="/images/dhurandhar.jpg" alt="">
+    <img src="/images/stree2.jpg" alt="">
+    <img src="/images/pushpa2.jpg" alt="">
+</div>
+<div class="overlay"></div>
+
+<!-- Login Card -->
+<div class="card">
+    <div class="logo">🎬</div>
+    <h2>Movie Booking</h2>
+    <h5>Welcome back! Please login to continue</h5>
+    <div th:if="${param.error}" class="error">❌ Invalid email or password!</div>
+    <form th:action="@{/login}" method="post">
+        <div class="input-group">
+            <span>📧</span>
+            <input type="email" name="username" placeholder="Email Address" required>
+        </div>
+        <div class="input-group">
+            <span>🔒</span>
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn">🎟️ LOGIN</button>
+    </form>
+    <p>New user? <a href="/register">Register here</a></p>
+</div>
+
+</body>
+</html>
